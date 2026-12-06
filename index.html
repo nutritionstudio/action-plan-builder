@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Action Plan Builder · Nutrition Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Nutrition Studio · tokens (cópia de marca/nutrition-studio/tokens.css) */
+
+:root {
+  /* ───────── 1. PRIMITIVOS ───────── */
+
+  /* Verde musgo: a cor da logo (R01, R02, R04, R05). Âncora no 700. */
+  --verde-50:  #F3F5F2;
+  --verde-100: #E4E9E3;
+  --verde-200: #C9D2C7;
+  --verde-300: #A7B4A5;
+  --verde-400: #82927F;
+  --verde-500: #667663;
+  --verde-600: #556653;
+  --verde-700: #4A5A48; /* logo */
+  --verde-800: #3B483A;
+  --verde-900: #2F3A2D; /* cartão escuro da R05 */
+  --verde-950: #1E251D; /* tinta */
+
+  /* Terracota: o "studio" da logo (R04, R05). Âncora no 500. */
+  --terracota-50:  #FBF4EF;
+  --terracota-100: #F5E5DA;
+  --terracota-200: #EBC9B4;
+  --terracota-300: #DCA586;
+  --terracota-400: #CA8A66;
+  --terracota-500: #B8734F; /* logo */
+  --terracota-600: #9C5D3E; /* versão pra texto pequeno */
+  --terracota-700: #7F4A31;
+  --terracota-800: #643B28;
+  --terracota-900: #4C2D1F;
+  --terracota-950: #2F1C13;
+
+  /* Creme e areia: o fundo da logo e das referências aprovadas (R03, R05, R06, R09). */
+  --areia-50:  #FCFBF8;
+  --areia-100: #F9F7F2; /* fundo */
+  --areia-200: #F1EDE4;
+  --areia-300: #E4DFD3;
+  --areia-400: #C6BEB0; /* R06, R09 */
+  --areia-500: #A39B8C;
+  --areia-600: #736C60;
+  --areia-700: #5F5A50;
+  --areia-800: #433F38;
+  --areia-900: #2B2925;
+  --areia-950: #1A1916;
+
+  /* Espresso: o marrom do café (R08, R11, R12, R13, R14). Âncora no 900. */
+  --espresso-50:  #F7F2EE;
+  --espresso-100: #EDE3DB;
+  --espresso-200: #DAC7B8;
+  --espresso-300: #C1A691;
+  --espresso-400: #A3836B;
+  --espresso-500: #84654F;
+  --espresso-600: #6B4F3C;
+  --espresso-700: #5A4232; /* fundo de post marrom (R11, R13) */
+  --espresso-800: #45342A;
+  --espresso-900: #342A22; /* R08, R12 */
+  --espresso-950: #221B16;
+
+  /* Butter: o amarelo-manteiga do grifo (R12: "espresso com butter"; R09). Âncora no 200. */
+  --butter-50:  #FDFAEF;
+  --butter-100: #FAF3DA;
+  --butter-200: #F4E7B8; /* grifo */
+  --butter-300: #ECD78F;
+  --butter-400: #E0C366;
+  --butter-500: #CDAA45;
+  --butter-600: #A9862F;
+  --butter-700: #846725;
+  --butter-800: #604B1D;
+  --butter-900: #3F3214;
+  --butter-950: #2A210D;
+
+
+  /* ───────── 2. SEMÂNTICOS ───────── */
+  /* (os nomes antigos do sistema continuam valendo: --fundo, --tinta, --destaque...) */
+
+  --fundo: var(--areia-100);          /* background */
+  --fundo-2: var(--areia-200);        /* surface: bloco que se separa */
+  --fundo-3: var(--areia-50);         /* surface-raised: cartão, modal */
+  --fundo-escuro: var(--verde-900);   /* seção escura */
+  --fundo-marca: var(--verde-700);    /* seção verde da logo */
+  --fundo-espresso: var(--espresso-900); /* post e seção marrom, 13:1 com creme */
+  --fundo-espresso-2: var(--espresso-700); /* marrom médio, 8,7:1 com creme */
+  --fundo-butter: var(--butter-100);  /* fundo amanteigado, alternativa ao creme */
+
+  --tinta: var(--verde-950);          /* text-primary, 14,7:1 no fundo */
+  --tinta-2: var(--areia-700);        /* text-secondary, 6,4:1 */
+  --tinta-3: var(--areia-600);        /* text-muted, 4,85:1 (mínimo AA) */
+  --tinta-clara: var(--areia-100);    /* texto sobre verde: 6,9:1 no 700, 11,1:1 no 900 */
+  --tinta-clara-2: var(--verde-200);  /* apoio sobre verde-900: 7,7:1 */
+
+  --destaque: var(--verde-700);       /* brand: o botão principal, uma ação por tela */
+  --destaque-forte: var(--verde-800); /* hover */
+  --sobre-destaque: var(--areia-100); /* brand-contrast */
+
+  --acento: var(--terracota-500);         /* a palavra em itálico, o filete, o detalhe. Só ≥ 24px em texto */
+  --acento-texto: var(--terracota-600);   /* acento em texto pequeno, 4,8:1 */
+  --acento-no-escuro: var(--terracota-300); /* acento sobre verde-900, 5,5:1 */
+
+  --grifo: var(--butter-200);         /* o texto grifado (R09, R10, R11, R13). Tinta ou espresso por cima, 11:1 */
+  --grifo-no-escuro: var(--butter-200); /* butter como cor de texto sobre espresso ou verde escuro */
+
+  --linha: var(--areia-300);          /* border e divisória */
+  --linha-forte: var(--areia-500);    /* borda de campo, contorno de botão */
+  --linha-marca: var(--verde-700);    /* o filete da logo */
+  --foco: var(--verde-700);           /* anel de foco, 6,9:1 */
+
+  /* Estados saem da própria paleta: nada de azul, roxo ou cor nova só pra avisar */
+  --sucesso: var(--verde-800);      --sucesso-fundo: var(--verde-50);      /* 8,8:1 */
+  --aviso: var(--butter-800);       --aviso-fundo: var(--butter-100);      /* 7,5:1 */
+  --erro: var(--terracota-700);     --erro-fundo: var(--terracota-50);    /* 6,6:1 */
+  --info: var(--espresso-800);      --info-fundo: var(--espresso-50);     /* 10,6:1 */
+
+  /* Fontes: só duas famílias, as da logo (R01: "gosto dessas fontes pra harmonizar em sites e landing pages") */
+  --fonte-titulo: "EB Garamond", "Cormorant Garamond", Garamond, Georgia, serif;
+  --fonte-texto: "Jost", "Futura", "Century Gothic", system-ui, sans-serif;
+  --fonte-rotulo: var(--fonte-texto);
+  --peso-titulo: 400;
+  --tracking-titulo: -0.01em;
+  --tracking-rotulo: 0.22em;   /* eco do NUTRITION espaçado da logo */
+
+  --peso-impacto: 600;          /* a frase de impacto em Jost (R10, R12, R14) */
+  --tracking-impacto: -0.025em;
+
+  /* Tamanhos. Nada abaixo de 14px na web; frase de apoio legível (R08: "colocaria um pouquinho maior") */
+  --t-display: clamp(3rem, 1.9rem + 4.4vw, 5.5rem);
+  --t-titulo-1: clamp(2.5rem, 1.75rem + 3vw, 4rem);
+  --t-titulo-2: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --t-titulo-3: 1.75rem;
+  --t-titulo-4: 1.25rem;
+  --t-grande: 1.1875rem;  /* 19px, lide */
+  --t-texto: 1.0625rem;   /* 17px */
+  --t-apoio: 0.9375rem;   /* 15px */
+  --t-micro: 0.875rem;    /* 14px, o menor que existe */
+  --entrelinha-titulo: 1.08;
+  --entrelinha-texto: 1.6;
+
+  /* Espaço: base 4, ritmo de 8 */
+  --e-1: 4px; --e-2: 8px; --e-3: 12px; --e-4: 16px; --e-5: 20px; --e-6: 24px; --e-8: 32px;
+  --e-10: 40px; --e-12: 48px; --e-16: 64px; --e-20: 80px; --e-24: 96px; --e-32: 128px;
+  --secao: clamp(64px, 6vw + 32px, 128px);  /* respiro entre blocos (R06) */
+  --margem: clamp(16px, 4vw, 48px);
+  --largura: 72rem;        /* 1152px */
+  --largura-leitura: 38rem;
+
+  /* Forma: precisa no site; mais macia nos elementos de post (R12, R13, R15). */
+  --raio-1: 2px;    /* botão, campo, tag, caixa costurada */
+  --raio: 8px;      /* cartão, painel */
+  --raio-2: 16px;   /* modal, mockup, cartão de notificação (R09, R15) */
+  --raio-pilula: 999px; /* chip de post (R09) */
+  --borda: 1px;
+  --borda-2: 1.5px;
+  --costura: 1.5px dashed currentColor; /* a borda tracejada por dentro da caixa (R12, R14) */
+  --costura-recuo: 6px;
+
+  /* Profundidade: a interface é chapada; o que flutua sobre foto ganha uma sombra macia (R09, R15). */
+  --sombra: none;
+  --sombra-flutuante: 0 12px 32px -12px rgb(34 27 22 / 0.35), 0 2px 6px rgb(34 27 22 / 0.12);
+  --veu: rgb(30 37 29 / 0.48);  /* fundo atrás do modal */
+  --veu-foto: rgb(34 27 22 / 0.38); /* escurece a foto pra texto claro passar no contraste */
+
+  /* Movimento: preciso, sem quique */
+  --mola: cubic-bezier(0.2, 0, 0, 1);
+  --saida: cubic-bezier(0.4, 0, 1, 1);
+  --t-rapido: 150ms;
+  --t-normal: 250ms;
+  --t-entrada: 450ms;
+
+  /* ───────── 3. COMPONENTES ───────── */
+
+  --botao-altura: 48px;
+  --botao-px: var(--e-6);
+  --botao-raio: var(--raio-1);
+  --botao-fonte: 500 var(--t-apoio)/1 var(--fonte-texto);
+  --botao-tracking: 0.12em;
+  --botao-primario-fundo: var(--destaque);
+  --botao-primario-fundo-hover: var(--destaque-forte);
+  --botao-primario-tinta: var(--sobre-destaque);
+  --botao-secundario-borda: var(--tinta);
+  --botao-secundario-fundo-hover: var(--verde-50);
+  --botao-desativado-fundo: var(--areia-200);
+  --botao-desativado-tinta: var(--areia-600);
+
+  --campo-altura: 48px;
+  --campo-fundo: var(--areia-50);
+  --campo-borda: var(--linha-forte);
+  --campo-borda-hover: var(--areia-700);
+  --campo-raio: var(--raio-1);
+
+  --cartao-fundo: var(--fundo-3);
+  --cartao-borda: var(--linha);
+  --cartao-raio: var(--raio);
+  --cartao-p: var(--e-8);
+
+  --tag-fundo: var(--verde-50);
+  --tag-tinta: var(--verde-800);
+  --tag-borda: var(--verde-200);
+
+  --anel-foco: 0 0 0 2px var(--fundo), 0 0 0 4px var(--foco);
+
+  /* Elementos de post */
+  --caixa-fundo: var(--espresso-700);       /* caixa de texto sobre foto (R12, R14) */
+  --caixa-tinta: var(--areia-100);
+  --chip-fundo: var(--areia-50);            /* chip estilo app (R09) */
+  --chip-tinta: var(--espresso-900);
+  --notificacao-fundo: var(--areia-50);     /* cartão de notificação / número (R08, R09, R15) */
+  --notificacao-raio: var(--raio-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-rapido: 0ms; --t-normal: 0ms; --t-entrada: 0ms; }
+}
+
+</style>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--fundo-2);color:var(--tinta);font:15px/1.5 Jost,system-ui,sans-serif}
+h1,h2,h3{font-family:"EB Garamond",Georgia,serif;font-weight:400}
+em{font-family:"EB Garamond",Georgia,serif;font-style:italic;color:var(--acento)}
+.rot{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--tinta-3)}
+button{font:inherit;cursor:pointer}
+input,textarea,select{font:inherit;color:inherit;width:100%;border:1px solid var(--linha);border-radius:6px;padding:9px 11px;background:var(--fundo)}
+input:focus,textarea:focus{outline:2px solid var(--verde-200);border-color:var(--verde-700)}
+textarea{resize:vertical;min-height:62px}
+label{display:block;font-size:13px;font-weight:500;margin:14px 0 5px}
+.dica{font-size:12.5px;color:var(--tinta-3);margin-top:4px}
+
+/* barra */
+.barra{background:var(--fundo-marca);color:var(--tinta-clara);padding:14px 28px;display:flex;align-items:center;gap:18px}
+.barra h1{font-size:24px}
+.barra h1 em{color:var(--acento-no-escuro)}
+.barra .proto{margin-left:auto;font-size:12px;background:rgba(255,255,255,.1);padding:4px 10px;border-radius:999px;color:var(--verde-100)}
+.barra .nivel{display:flex;gap:4px;background:rgba(255,255,255,.08);border-radius:999px;padding:3px}
+.barra .nivel button{border:0;background:none;color:var(--verde-100);padding:4px 12px;border-radius:999px;font-size:12.5px}
+.barra .nivel button.on{background:var(--fundo);color:var(--tinta)}
+
+.app{display:grid;grid-template-columns:minmax(420px,520px) 1fr;gap:0;min-height:calc(100vh - 58px)}
+.lado{background:var(--fundo);border-right:1px solid var(--linha);display:flex;flex-direction:column}
+.passos{display:flex;border-bottom:1px solid var(--linha)}
+.passos button{flex:1;border:0;background:none;padding:14px 4px 12px;font-size:12.5px;color:var(--tinta-3);border-bottom:2px solid transparent}
+.passos button b{display:block;font-family:"EB Garamond",serif;font-weight:400;font-size:20px;line-height:1}
+.passos button.on{color:var(--tinta);border-color:var(--acento)}
+.passos button.ok b{color:var(--verde-700)}
+.corpo{padding:22px 28px 28px;overflow:auto;flex:1}
+.corpo h2{font-size:30px;line-height:1.1}
+.corpo .lid{color:var(--tinta-2);font-size:14px;margin-top:6px}
+.nav{display:flex;justify-content:space-between;padding:14px 28px;border-top:1px solid var(--linha)}
+.bt{border:1px solid var(--verde-700);background:var(--fundo);color:var(--verde-800);padding:9px 18px;border-radius:999px;font-weight:500;font-size:14px}
+.bt.p{background:var(--verde-700);color:var(--tinta-clara)}
+.bt:disabled{opacity:.35;cursor:default}
+
+/* estágios */
+.estagios{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.est{border:1px solid var(--linha);background:var(--fundo-3);border-radius:8px;padding:10px 6px 8px;text-align:center}
+.est .n{font-family:"EB Garamond",serif;font-size:22px;color:var(--acento);line-height:1}
+.est span{display:block;font-size:12.5px;font-weight:500;margin-top:4px;line-height:1.2}
+.est i{display:block;font-style:normal;font-size:10.5px;color:var(--tinta-3);margin-top:3px}
+.est.on{background:var(--verde-700);border-color:var(--verde-700);color:var(--tinta-clara)}
+.est.on .n,.est.on i{color:var(--verde-100)}
+.guia{margin-top:14px;border-radius:8px;background:var(--verde-50);border:1px solid var(--verde-200);padding:14px 16px}
+.guia h3{font-size:20px}
+.guia ul{list-style:none;margin-top:6px;font-size:13.5px}
+.guia li::before{content:"✓ ";color:var(--verde-700)}
+.guia .ask{font-size:13px;color:var(--verde-800);margin-top:8px;font-style:italic}
+.alerta{margin-top:10px;font-size:13px;background:var(--terracota-50);border:1px solid var(--terracota-200);color:var(--terracota-700);border-radius:8px;padding:10px 12px}
+.ferr{margin-top:14px}
+.ferr .item{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--linha);border-radius:8px;margin-top:6px;font-size:13.5px;background:var(--fundo)}
+.ferr .item input{width:auto}
+.ferr .item small{margin-left:auto;font-size:11px;color:var(--tinta-3)}
+.ferr .item.lock{opacity:.55;background:var(--fundo-3)}
+.ferr .item.lock small{color:var(--terracota-700)}
+
+.guia .sobre{font-size:13.5px;color:var(--tinta-2);margin:4px 0 10px}
+.guia .rot{display:block;margin-top:8px;color:var(--verde-800);font-size:10.5px}
+.guia ul.q li::before{content:"";}
+.guia ul.q li{font-style:italic;color:var(--verde-800);font-size:13px;padding:1px 0}
+.bt.sk{border-color:var(--linha);color:var(--tinta-3)}
+.passos button.pul b{color:var(--tinta-3)}
+.regra{margin-top:14px;border-radius:8px;background:var(--fundo-3);border:1px solid var(--linha);padding:12px 14px;font-size:13.5px}
+.regra b{font-weight:500}
+.regra .ex{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-top:7px;padding-top:7px;border-top:1px dashed var(--linha)}
+.regra .ex small{font-size:11.5px;color:var(--tinta-3)}
+.regra .nao{color:var(--terracota-700)}
+.regra .sim{color:var(--verde-800);font-weight:500}
+.regra p{margin-top:8px;font-size:12.5px;color:var(--tinta-3)}
+.aviso{color:var(--terracota-700)!important}
+.chk small{color:var(--tinta-3);font-size:11px}
+.chk.um{grid-template-columns:1fr}
+.chk label>span{flex:1}
+.chk label input:not([type=radio]):not([type=checkbox]){width:100%;margin-top:6px}
+.add{display:flex;gap:8px}
+.add .bt{flex:none}
+.meus{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.meus span{font-size:12.5px;padding:3px 6px 3px 11px;border-radius:999px;background:var(--verde-50);border:1px solid var(--verde-200);color:var(--verde-800)}
+.meus button{border:0;background:none;color:var(--tinta-3);margin-left:4px}
+/* metas */
+.meta{border:1px solid var(--linha);border-radius:8px;padding:12px 14px 14px;margin-top:12px;background:var(--fundo-3)}
+.meta .top{display:flex;justify-content:space-between;align-items:center}
+.meta .top b{font-weight:500;font-size:14px}
+.meta .x{border:0;background:none;color:var(--tinta-3);font-size:18px}
+.meta .g{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.meta .frase{margin-top:10px;font-size:13.5px;color:var(--verde-800);background:var(--fundo);border-radius:6px;padding:8px 10px;border:1px dashed var(--verde-200)}
+.conf{display:flex;align-items:center;gap:10px}
+.conf input{padding:0;accent-color:var(--verde-700)}
+.conf output{font-family:"EB Garamond",serif;font-size:22px;color:var(--acento);min-width:26px;text-align:right}
+.mais{margin-top:12px;border:1px dashed var(--verde-700);background:none;color:var(--verde-800);border-radius:8px;padding:9px;width:100%;font-size:13.5px}
+.mais:disabled{opacity:.4;cursor:default}
+
+/* refeições */
+.ref{display:grid;grid-template-columns:110px 78px 1fr 24px;gap:6px;align-items:start;margin-top:8px}
+.ref input,.ref textarea{font-size:13.5px;padding:7px 9px}
+.ref textarea{min-height:38px}
+.ref .x{border:0;background:none;color:var(--tinta-3);font-size:18px;padding-top:6px}
+.cab{display:grid;grid-template-columns:110px 78px 1fr 24px;gap:6px;font-size:11.5px;color:var(--tinta-3);margin-top:14px}
+
+/* checks */
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.chk label{margin:0;display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:13.5px;border:1px solid var(--linha);border-radius:8px;padding:8px 10px;background:var(--fundo)}
+.chk label input{width:auto;margin-top:4px}
+.chk label.lock{opacity:.55;background:var(--fundo-3)}
+
+/* prévia */
+.previa{padding:28px;overflow:auto;display:flex;flex-direction:column;align-items:center}
+.previa .rot{align-self:center;margin-bottom:10px}
+.folha{width:816px;min-height:1056px;background:var(--fundo);box-shadow:0 8px 24px rgba(30,37,29,.1);padding:0 0 40px;transform-origin:top center}
+.f-abre{background:var(--fundo-marca);color:var(--tinta-clara);padding:40px 56px 34px;position:relative;overflow:hidden}
+.f-abre .rot{color:var(--verde-200);margin:0}
+.f-abre h2{font-size:46px;line-height:1.02}
+.f-abre h2 em{color:var(--acento-no-escuro)}
+.f-abre .meta-l{display:flex;gap:26px;margin-top:14px;font-size:13.5px;color:var(--verde-100)}
+.f-abre .arco{position:absolute;right:-140px;top:-140px;width:360px;height:360px;border-radius:50%;border:1.5px solid rgba(201,210,199,.18)}
+.f-sec{padding:24px 56px 0}
+.f-sec .rot{color:var(--acento-texto,var(--terracota-600))}
+.f-sec h3{font-size:26px;line-height:1.15;margin-top:2px}
+.f-goal{font-family:"EB Garamond",serif;font-size:24px;line-height:1.25;margin-top:6px}
+.f-passo{margin-top:12px;background:var(--verde-50);border:1px solid var(--verde-200);border-radius:8px;padding:12px 16px;display:flex;gap:14px;align-items:center}
+.f-passo .n{width:34px;height:34px;flex:none;border-radius:50%;background:var(--verde-700);color:var(--tinta-clara);display:flex;align-items:center;justify-content:center;font-family:"EB Garamond",serif;font-size:18px}
+.f-metas{margin-top:10px;display:grid;gap:8px}
+.f-metas div{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:14.5px;padding:8px 0;border-bottom:1px dashed var(--linha)}
+.f-metas div b{font-family:"EB Garamond",serif;font-weight:400;font-size:20px;color:var(--acento);line-height:1.1}
+.f-dia{margin-top:10px;width:100%;border-collapse:collapse;font-size:14px}
+.f-dia td{padding:8px 10px;border-bottom:1px solid var(--linha);vertical-align:top}
+.f-dia td:first-child{width:130px;font-weight:500}
+.f-dia td:nth-child(2){width:70px;color:var(--tinta-3)}
+.f-dia .op{display:flex;flex-wrap:wrap;gap:5px}
+.f-dia .op span{background:var(--fundo-3);border:1px solid var(--linha);border-radius:999px;padding:1px 10px;font-size:13px}
+.f-acoes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.f-acoes div{background:var(--fundo-3);border:1px solid var(--linha);border-radius:8px;padding:12px 14px;font-size:13.5px}
+.f-mat{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.f-mat span{font-size:12.5px;padding:3px 11px;border-radius:999px;background:var(--verde-50);border:1px solid var(--verde-200);color:var(--verde-800)}
+.f-vazio{color:var(--tinta-3);font-size:13.5px;font-style:italic;margin-top:6px}
+.f-nota{margin:26px 56px 0;padding:14px 18px;border-left:3px solid var(--acento);font-family:"EB Garamond",serif;font-size:19px;color:var(--tinta-2)}
+.f-pe{margin:28px 56px 0;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--linha);padding-top:12px;font-size:12px;color:var(--tinta-3)}
+.f-pe .logo img{height:22px;width:auto;display:block}
+.f-habs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.f-hab{background:var(--verde-50);border:1px solid var(--verde-200);border-radius:8px;padding:10px 14px;font-family:"EB Garamond",serif;font-size:18px;line-height:1.25;color:var(--verde-800)}
+.folha.pdf{min-height:1056px;padding-bottom:28px}
+.folha.pdf .f-abre{padding:32px 56px 26px}
+.folha.pdf .f-sec{padding-top:16px}
+.folha.pdf .f-dia td{padding:6px 10px}
+.folha.pdf .f-nota{margin-top:18px}
+.folha.pdf .f-pe{margin-top:20px}
+
+@media(max-width:1000px){.app{grid-template-columns:1fr}.lado{border-right:0;border-bottom:1px solid var(--linha)}}
+@media print{
+  @page{size:8.5in 11in;margin:0}
+  body{background:none}
+  .barra,.lado,.previa>.rot{display:none}
+  .app{display:block}
+  html,body{height:auto}
+  .previa{padding:0;overflow:visible;display:block}
+  .folha{box-shadow:none;transform:none!important;margin:0!important;min-height:0;width:100%;padding-bottom:28px}
+  .f-abre{padding:32px 56px 26px}
+  .f-abre h2{font-size:42px}
+  .f-sec{padding-top:16px;break-inside:avoid}
+  .f-dia td{padding:6px 10px}
+  .f-nota{margin-top:18px;break-inside:avoid}
+  .f-pe{margin-top:20px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<div class="barra">
+  <h1>Action Plan <em>Builder</em></h1>
+  <span class="proto">Saved only in this browser</span>
+</div>
+
+<div class="app">
+  <div class="lado">
+    <div class="passos" id="passos"></div>
+    <div class="corpo" id="corpo"></div>
+    <div class="nav"><button class="bt" id="voltar">Back</button><span style="display:flex;gap:8px"><button class="bt sk" id="pular">Skip</button><button class="bt p" id="seguir">Next</button></span></div>
+  </div>
+  <div class="previa">
+    <span class="rot">What your client gets · live preview</span>
+    <div class="folha" id="folha"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const LOGO=`<img alt="Nutrition Studio" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTE3NSIgaGVpZ2h0PSIyODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMTEuNCAtNi4wIDExNzUuMSAyNzkuOSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJOdXRyaXRpb24gU3R1ZGlvIj48cGF0aCBmaWxsPSIjNEE1QTQ4IiBkPSJNOTkuMjktMC4wMEw4Ny4xNC0wLjAwTDg3LjE0IDc0LjQzTDExLjQzLTUuMDBMMTEuNDMgMTAwTDIzLjU3IDEwMEwyMy41NyAyNS41N0w5OS4yOSAxMDVMOTkuMjktMC4wMFpNMTkzLjU3LTAuMDBMMTgxLjQzLTAuMDBMMTgxLjQzIDY3LjE0UTE4MS40MyA3NC41NyAxODMuNzkgODAuODZRMTg2LjE0IDg3LjE0IDE5MC42NCA5MS43MVExOTUuMTQgOTYuMjkgMjAxLjQzIDk4Ljg2UTIwNy43MSAxMDEuNDMgMjE1LjQzIDEwMS40M0wyMTUuNDMgMTAxLjQzUTIyMy4xNCAxMDEuNDMgMjI5LjQzIDk4Ljg2UTIzNS43MSA5Ni4yOSAyNDAuMjEgOTEuNzFRMjQ0LjcxIDg3LjE0IDI0Ny4wNyA4MC44NlEyNDkuNDMgNzQuNTcgMjQ5LjQzIDY3LjE0TDI0OS40MyA2Ny4xNEwyNDkuNDMtMC4wMEwyMzcuMjktMC4wMEwyMzcuMjkgNjcuMTRRMjM3LjI5IDc3LjQzIDIzMS43MSA4My43MVEyMjYuMTQgOTAgMjE1LjQzIDkwTDIxNS40MyA5MFEyMDQuNzEgOTAgMTk5LjE0IDgzLjcxUTE5My41NyA3Ny40MyAxOTMuNTcgNjcuMTRMMTkzLjU3IDY3LjE0TDE5My41Ny0wLjAwWk0zMjEuNTctMC4wMEwzMjEuNTcgMTEuNDNMMzQ3LjI5IDExLjQzTDM0Ny4yOSAxMDBMMzU5LjQzIDEwMEwzNTkuNDMgMTEuNDNMMzg1LjE0IDExLjQzTDM4NS4xNC0wLjAwTDMyMS41Ny0wLjAwWk00ODUuMTQtMC4wMEw0NTguMDAtMC4wMEw0NTguMDAgMTAwTDQ3MC4xNCAxMDBMNDcwLjE0IDYwLjAwTDQ4Mi4yOSA2MC4wMEw1MTAuMTQgMTAwTDUyNS4xNCAxMDBMNDk1LjI5IDU4Ljg2UTQ5OS4xNCA1OC4wMCA1MDIuNTcgNTYuMjlMNTAyLjU3IDU2LjI5UTUxMC4xNCA1Mi43MSA1MTQuNjQgNDUuOTNRNTE5LjE0IDM5LjE0IDUxOS4xNCAzMC4wMEw1MTkuMTQgMzAuMDBRNTE5LjE0IDIwLjcxIDUxNC42NCAxNC4wMFE1MTAuMTQgNy4yOSA1MDIuNTAgMy42NFE0OTQuODYtMC4wMCA0ODUuMTQtMC4wMEw0ODUuMTQtMC4wMFpNNDg1LjE0IDQ5LjI5TDQ3MC4xNCA0OS4yOUw0NzAuMTQgMTAuNzFMNDg1LjE0IDEwLjcxUTQ5MS41NyAxMC43MSA0OTYuNTAgMTMuMDBRNTAxLjQzIDE1LjI5IDUwNC4yMSAxOS41N1E1MDcuMDAgMjMuODYgNTA3LjAwIDMwLjAwUTUwNy4wMCAzNi4xNCA1MDQuMjEgNDAuNDNRNTAxLjQzIDQ0LjcxIDQ5Ni41MCA0Ny4wMFE0OTEuNTcgNDkuMjkgNDg1LjE0IDQ5LjI5TDQ4NS4xNCA0OS4yOVpNNjEwLjE0LTAuMDBMNTk4LjAwLTAuMDBMNTk4LjAwIDEwMEw2MTAuMTQgMTAwTDYxMC4xNC0wLjAwWk02ODMuMDAtMC4wMEw2ODMuMDAgMTEuNDNMNzA4LjcxIDExLjQzTDcwOC43MSAxMDBMNzIwLjg2IDEwMEw3MjAuODYgMTEuNDNMNzQ2LjU3IDExLjQzTDc0Ni41Ny0wLjAwTDY4My4wMC0wLjAwWk04MzEuNTctMC4wMEw4MTkuNDMtMC4wMEw4MTkuNDMgMTAwTDgzMS41NyAxMDBMODMxLjU3LTAuMDBaTTkyMS41NyA1MC4wMEw5MjEuNTcgNTAuMDBROTIxLjU3IDM4LjcxIDkyNi41MCAyOS44NlE5MzEuNDMgMjEuMDAgOTQwLjAwIDE1Ljg2UTk0OC41NyAxMC43MSA5NTkuNDMgMTAuNzFMOTU5LjQzIDEwLjcxUTk3MC40MyAxMC43MSA5NzguOTMgMTUuODZROTg3LjQzIDIxLjAwIDk5Mi4zNiAyOS44NlE5OTcuMjkgMzguNzEgOTk3LjI5IDUwLjAwTDk5Ny4yOSA1MC4wMFE5OTcuMjkgNjEuMjkgOTkyLjM2IDcwLjE0UTk4Ny40MyA3OSA5NzguOTMgODQuMTRROTcwLjQzIDg5LjI5IDk1OS40MyA4OS4yOUw5NTkuNDMgODkuMjlROTQ4LjU3IDg5LjI5IDk0MC4wMCA4NC4xNFE5MzEuNDMgNzkgOTI2LjUwIDcwLjE0UTkyMS41NyA2MS4yOSA5MjEuNTcgNTAuMDBaTTkwOC43MSA1MC4wMEw5MDguNzEgNTAuMDBROTA4LjcxIDYwLjg2IDkxMi41MCA3MC4yOVE5MTYuMjkgNzkuNzEgOTIzLjE0IDg2LjY0UTkzMC4wMCA5My41NyA5MzkuMjkgOTcuNTBROTQ4LjU3IDEwMS40MyA5NTkuNDMgMTAxLjQzTDk1OS40MyAxMDEuNDNROTcwLjQzIDEwMS40MyA5NzkuNjQgOTcuNTBROTg4Ljg2IDkzLjU3IDk5NS43MSA4Ni42NFExMDAyLjU3IDc5LjcxIDEwMDYuMzYgNzAuMjlRMTAxMC4xNCA2MC44NiAxMDEwLjE0IDUwLjAwTDEwMTAuMTQgNTAuMDBRMTAxMC4xNCAzOS4wMCAxMDA2LjM2IDI5LjY0UTEwMDIuNTcgMjAuMjkgOTk1LjcxIDEzLjM2UTk4OC44NiA2LjQzIDk3OS42NCAyLjUwUTk3MC40My0xLjQzIDk1OS40My0xLjQzTDk1OS40My0xLjQzUTk0OC41Ny0xLjQzIDkzOS4yOSAyLjUwUTkzMC4wMCA2LjQzIDkyMy4xNCAxMy4zNlE5MTYuMjkgMjAuMjkgOTEyLjUwIDI5LjY0UTkwOC43MSAzOS4wMCA5MDguNzEgNTAuMDBaTTExNzUuMTQtMC4wMEwxMTYzLjAwLTAuMDBMMTE2My4wMCA3NC40M0wxMDg3LjI5LTUuMDBMMTA4Ny4yOSAxMDBMMTA5OS40MyAxMDBMMTA5OS40MyAyNS41N0wxMTc1LjE0IDEwNUwxMTc1LjE0LTAuMDBaIi8+PHBhdGggZmlsbD0iI0I4NzM0RiIgZD0iTTIwLjg4IDI3Mi45NUwyMC44OCAyNzIuOTVRMTcuMDMgMjcyLjk1IDE0LjIzIDI3MC43NlExMS40MyAyNjguNTcgMTEuNDMgMjY1LjI1TDExLjQzIDI2NS4yNVExMS40MyAyNjEuMjMgMTMuMjcgMjU5LjIxUTE1LjEwIDI1Ny4yMCAxNi4zMyAyNTcuMjBRMTcuNTUgMjU3LjIwIDE4Ljg3IDI1OC4xNlEyMC4xOCAyNTkuMTMgMjEuNzUgMjYwLjUyTDIxLjc1IDI2MC41MlEyMy42OCAyNjEuOTMgMjYuMDQgMjYzLjI0UTI4LjQwIDI2NC41NSAzMi4yNSAyNjQuNTVMMzIuMjUgMjY0LjU1UTM2Ljk4IDI2NC41NSAzOS43OCAyNjEuMTRRNDIuNTggMjU3LjczIDQyLjc1IDI1My44OEw0Mi43NSAyNTMuODhRNDIuNzUgMjUwLjAzIDQxLjQ0IDI0NS41NlE0MC4xMyAyNDEuMTAgMzcuNjggMjM2LjcyTDM3LjY4IDIzNi43MlEzNS40MCAyMzIuNTMgMzMuOTIgMjI4Ljc2UTMyLjQzIDIyNSAzMi40MyAyMjIuMzhMMzIuNDMgMjIyLjM4UTMyLjQzIDIxNy4zMCAzNS4xNCAyMTIuODRRMzcuODUgMjA4LjM4IDQxLjc5IDIwNS4wNVE0NS43MyAyMDEuNzIgNDkuNTggMTk5Ljg5UTUzLjQzIDE5OC4wNSA1NS43MCAxOTguMDVRNTcuOTggMTk4LjA1IDYwLjI1IDE5OS4zNlE2Mi41MyAyMDAuNjggNjQuMDIgMjAyLjM0UTY1LjUwIDIwNCA2NS41MCAyMDUuMjJMNjUuNTAgMjA1LjIyUTY1LjUwIDIwNi4yNyA2NC40NSAyMDcuNzZRNjMuNDAgMjA5LjI1IDYyLjAwIDIxMC40N1E2MC42MCAyMTEuNzAgNTkuNTUgMjExLjcwTDU5LjU1IDIxMS43MFE1OC42OCAyMTEuNzAgNTcuODAgMjEwLjgyTDU3LjgwIDIxMC44Mkw1NS44OCAyMDguOTBRNTQuODMgMjA3Ljg1IDUzLjM0IDIwNi45N1E1MS44NSAyMDYuMTAgNDkuNDAgMjA2LjEwTDQ5LjQwIDIwNi4xMFE0Ni42MCAyMDYuMTAgNDQuNTAgMjA4LjQ2UTQyLjQwIDIxMC44MiA0Mi40MCAyMTQuNjhMNDIuNDAgMjE0LjY4UTQyLjQwIDIxNi4wNyA0My4zNyAyMTkuMDVRNDQuMzMgMjIyLjAzIDQ1LjY0IDIyNS4xOFE0Ni45NSAyMjguMzIgNDguMTggMjMwLjc4TDQ4LjE4IDIzMC43OFE1MC4xMCAyMzQuMjggNTEuNzcgMjM5LjYxUTUzLjQzIDI0NC45NSA1My40MyAyNDguOTdMNTMuNDMgMjQ4Ljk3UTUzLjQzIDI1NC4yMiA1MC4zNyAyNTguNjBRNDcuMzAgMjYyLjk4IDQyLjQwIDI2Ni4yMVEzNy41MCAyNjkuNDUgMzEuODIgMjcxLjIwUTI2LjEzIDI3Mi45NSAyMC44OCAyNzIuOTVaTTc1LjgzIDI3Mi45NUw3NS44MyAyNzIuOTVRNzQuNDMgMjcyLjk1IDcyLjY4IDI3MS44MVE3MC45MyAyNzAuNjggNjkuNzkgMjY5LjE5UTY4LjY1IDI2Ny43MCA2OC42NSAyNjYuNDhMNjguNjUgMjY2LjQ4UTY4LjY1IDI2My41MCA2OS40NCAyNjEuNDBRNzAuMjMgMjU5LjMwIDcxLjEwIDI1Ni42OEw3MS4xMCAyNTYuNjhMODcuNzMgMjA5Ljk1UTg4LjA4IDIwOC43MiA4Ny40NyAyMDguMjlRODYuODUgMjA3Ljg1IDg1Ljk4IDIwNy44NUw4NS45OCAyMDcuODVMNzguOTggMjA3LjUwUTc2LjcwIDIwNy4zMiA3Ni4yNyAyMDYuNTRRNzUuODMgMjA1Ljc1IDc1LjgzIDIwNS4wNUw3NS44MyAyMDUuMDVRNzUuODMgMjA0LjcwIDc2LjcwIDIwMy43NFE3Ny41OCAyMDIuNzcgNzguODkgMjAxLjgxUTgwLjIwIDIwMC44NSA4MS43OCAyMDAuODVMODEuNzggMjAwLjg1TDg4LjA4IDIwMC44NVE5MC4wMCAyMDAuODUgOTAuNzAgMjAwLjI0UTkxLjQwIDE5OS42MyA5Mi4yOCAxOTcuNzBMOTIuMjggMTk3LjcwTDk2LjQ4IDE4OS4xM1E5Ny4xOCAxODcuNzIgOTkuMTAgMTg1Ljg5UTEwMS4wMyAxODQuMDUgMTAzLjA0IDE4Mi42NVExMDUuMDUgMTgxLjI1IDEwNS45MyAxODEuMjVMMTA1LjkzIDE4MS4yNVExMDcuMzMgMTgxLjI1IDEwNy42OCAxODMuMThRMTA4LjAzIDE4NS4xMCAxMDcuMzMgMTg2Ljg1TDEwNy4zMyAxODYuODVMMTAyLjc4IDE5OC41N1ExMDIuNDMgMTk5LjgwIDEwMy4wNCAyMDAuMTVRMTAzLjY1IDIwMC41MCAxMDUuMDUgMjAwLjUwTDEwNS4wNSAyMDAuNTBRMTA4LjU1IDIwMC41MCAxMTIuMjMgMjAxLjAyUTExNS45MCAyMDEuNTUgMTE4LjE4IDIwMS45MEwxMTguMTggMjAxLjkwUTEyMC45OCAyMDIuNDMgMTIxLjU5IDIwMy4wNFExMjIuMjAgMjAzLjY1IDEyMi4yMCAyMDQuNTJMMTIyLjIwIDIwNC41MlExMjIuMjAgMjA0Ljg4IDEyMS41MCAyMDUuNjZRMTIwLjgwIDIwNi40NSAxMTguODggMjA2LjYzTDExOC44OCAyMDYuNjNRMTE1LjAzIDIwNi44MCAxMTEuNTMgMjA3LjA2UTEwOC4wMyAyMDcuMzIgMTA0LjE4IDIwNy41MEwxMDQuMTggMjA3LjUwUTEwMS4zOCAyMDcuNjggMTAwLjI0IDIwOC4zOFE5OS4xMCAyMDkuMDcgOTguNzUgMjEwLjEzTDk4Ljc1IDIxMC4xM0w4My4xOCAyNTMuMThRODIuNDggMjU1LjI4IDgyLjQ4IDI1Ni44NVE4Mi40OCAyNTguNDMgODMuNDQgMjU5LjMwUTg0LjQwIDI2MC4xOCA4Ni4zMyAyNjAuMThMODYuMzMgMjYwLjE4UTg4Ljc4IDI2MC4xOCA5MS41OCAyNTguNDNROTQuMzggMjU2LjY4IDk3LjAwIDI1NC40MFE5OS42MyAyNTIuMTMgMTAxLjM4IDI1MC4zOEwxMDEuMzggMjUwLjM4UTEwMy4zMCAyNDguNDUgMTA0LjcwIDI0OC42M1ExMDYuMTAgMjQ4LjgwIDEwNi4xMCAyNDkuODVMMTA2LjEwIDI0OS44NVExMDYuMTAgMjUxLjA3IDEwNS4yMyAyNTIuNTZRMTA0LjM1IDI1NC4wNSAxMDIuOTUgMjU1LjYzTDEwMi45NSAyNTUuNjNRMTAwLjE1IDI1OC42MCA5Ny4wOSAyNjEuMjNROTQuMDMgMjYzLjg1IDkwLjc5IDI2Ni4wNFE4Ny41NSAyNjguMjMgODQuNjcgMjY5LjcxUTgxLjc4IDI3MS4yMCA3OS41MCAyNzIuMDdRNzcuMjMgMjcyLjk1IDc1LjgzIDI3Mi45NVpNMTI3LjQ1IDI3Mi45NUwxMjcuNDUgMjcyLjk1UTEyNS41MyAyNzIuOTUgMTIzLjUyIDI3MS4yOVExMjEuNTAgMjY5LjYzIDEyMC40NSAyNjcuMzVRMTE5LjQwIDI2NS4wNyAxMTkuOTMgMjYzLjY4TDExOS45MyAyNjMuNjhMMTM4LjMwIDIxOS40MFExMzkuNTMgMjE2LjQzIDEzOS44OCAyMTQuMzJMMTM5Ljg4IDIxNC4zMlExNDAuMDUgMjEyLjkzIDEzOS41MyAyMTIuNDBMMTM5LjUzIDIxMi40MFExMzkuMzUgMjEyLjIyIDEzOC44MyAyMTIuMjJMMTM4LjgzIDIxMi4yMlExMzcuOTUgMjEyLjIyIDEzNS45NCAyMTMuNjNRMTMzLjkzIDIxNS4wMiAxMzEuMzkgMjE3LjEzUTEyOC44NSAyMTkuMjIgMTI2LjIzIDIyMS41MEwxMjYuMjMgMjIxLjUwUTEyNS44OCAyMjEuODUgMTI0LjkyIDIyMS42OFExMjMuOTUgMjIxLjUwIDEyMy45NSAyMjAuOTdMMTIzLjk1IDIyMC45N1ExMjMuOTUgMjIwLjI4IDEyNC4zMCAyMTguOTZRMTI0LjY1IDIxNy42NSAxMjYuMDUgMjE1LjcyTDEyNi4wNSAyMTUuNzJRMTMwLjQzIDIwOS43NyAxMzUuNzcgMjA1Ljc1UTE0MS4xMCAyMDEuNzIgMTQ1LjkyIDE5OS41NFExNTAuNzMgMTk3LjM1IDE1My4xOCAxOTcuMzVMMTUzLjE4IDE5Ny4zNVExNTQuMDUgMTk3LjM1IDE1NS4xOSAxOTguMzFRMTU2LjMzIDE5OS4yNyAxNTcuMDMgMjAwLjU5UTE1Ny43MyAyMDEuOTAgMTU3LjAzIDIwMy4xM0wxNTcuMDMgMjAzLjEzUTE1MS4yNSAyMTUuMDIgMTQ2LjAwIDIyNy4yOFExNDAuNzUgMjM5LjUzIDEzNS41MCAyNTEuNDNMMTM1LjUwIDI1MS40M1ExMzMuOTMgMjU0LjkzIDEzMy41OCAyNTcuOTBMMTMzLjU4IDI1Ny45MFExMzMuNDAgMjYwIDEzNC4xMCAyNjAuNzBMMTM0LjEwIDI2MC43MFExMzQuNDUgMjYwLjg4IDEzNC45OCAyNjAuODhMMTM0Ljk4IDI2MC44OFExMzYuNzMgMjYwLjg4IDE0MC4yMyAyNTcuOTBRMTQzLjczIDI1NC45MyAxNDguMTkgMjUwLjIwUTE1Mi42NSAyNDUuNDcgMTU3LjU1IDI0MC4wNUwxNTcuNTUgMjQwLjA1UTE2NC4yMCAyMzIuNTMgMTcwLjQyIDIyNC40N1ExNzYuNjMgMjE2LjQzIDE4MS4xOCAyMDkuOTVRMTg1LjczIDIwMy40NyAxODcuMTMgMjAwLjg1TDE4Ny4xMyAyMDAuODVRMTg4LjAwIDE5OS4xMCAxODkuMjMgMTk4LjU3UTE5MC40NSAxOTguMDUgMTkxLjUwIDE5OC4wNVExOTIuNTUgMTk4LjA1IDE5My42MCAxOTkuMTBRMTk0LjY1IDIwMC4xNSAxOTUuMjcgMjAxLjU1UTE5NS44OCAyMDIuOTUgMTk1LjM1IDIwNEwxOTUuMzUgMjA0TDE3Mi45NSAyNTUuNDVRMTcxLjU1IDI1OC43NyAxNzEuNzMgMjYwLjUyUTE3MS45MCAyNjIuMjcgMTczLjQ4IDI2Mi4yN0wxNzMuNDggMjYyLjI3UTE3NS43NSAyNjIuMjcgMTc5LjQzIDI1OS44MlExODMuMTAgMjU3LjM4IDE4Ni45NSAyNTQuMTRRMTkwLjgwIDI1MC45MCAxOTMuNDMgMjQ4LjI4TDE5My40MyAyNDguMjhRMTkzLjYwIDI0OC4xMCAxOTMuOTUgMjQ4LjEwTDE5My45NSAyNDguMTBRMTk0LjQ4IDI0OC4xMCAxOTUuMDAgMjQ4LjU0UTE5NS41MyAyNDguOTcgMTk1LjUzIDI0OS42OEwxOTUuNTMgMjQ5LjY4UTE5NS41MyAyNTAuMDMgMTk1LjM1IDI1MC4zOEwxOTUuMzUgMjUwLjM4TDE5NS4wMCAyNTEuMjVRMTk0LjY1IDI1MS43OCAxOTQuMjIgMjUyLjQ3UTE5My43OCAyNTMuMTggMTkzLjE3IDI1My45NlExOTIuNTUgMjU0Ljc1IDE5MS42OCAyNTUuODBMMTkxLjY4IDI1NS44MFExODguMzUgMjYwIDE4My45OCAyNjMuOTRRMTc5LjYwIDI2Ny44OCAxNzQuNjIgMjcwLjQxUTE2OS42MyAyNzIuOTUgMTY0LjAzIDI3Mi45NUwxNjQuMDMgMjcyLjk1UTE2MS43NSAyNzIuOTUgMTU5LjkyIDI2OS45OFExNTguMDggMjY3IDE1OS4xMyAyNjQuNzNMMTU5LjEzIDI2NC43M1ExNjEuNTggMjU5LjQ4IDE2NC4zOCAyNTMuNTNRMTY3LjE4IDI0Ny41NyAxNjkuMzcgMjQyLjUwUTE3MS41NSAyMzcuNDMgMTcyLjQzIDIzNC45N0wxNzIuNDMgMjM0Ljk3UTE3My4xMyAyMzMuNDAgMTcyLjYwIDIzMi44OEwxNzIuNjAgMjMyLjg4UTE3Mi40MyAyMzIuNzAgMTcyLjI1IDIzMi43MEwxNzIuMjUgMjMyLjcwUTE3MS4yMCAyMzIuNTMgMTcwLjMzIDIzMy41N0wxNzAuMzMgMjMzLjU3UTE2MS4yMyAyNDMuNTUgMTU0LjIzIDI1MC45OVExNDcuMjMgMjU4LjQzIDE0Mi4wNyAyNjMuMjRRMTM2LjkwIDI2OC4wNSAxMzMuMzIgMjcwLjUwUTEyOS43MyAyNzIuOTUgMTI3LjQ1IDI3Mi45NVpNMjEzLjU1IDI3Mi45NUwyMTMuNTUgMjcyLjk1UTIwOC40OCAyNzIuOTUgMjA1LjMzIDI2OS40NVEyMDIuMTggMjY1Ljk1IDIwMi4xOCAyNjAuMzVMMjAyLjE4IDI2MC4zNVEyMDIuMTggMjUzLjcwIDIwNS4wNyAyNDUuNDdRMjA3Ljk1IDIzNy4yNSAyMTIuOTQgMjI4Ljg1UTIxNy45MyAyMjAuNDUgMjI0LjIzIDIxMy4yN0wyMjQuMjMgMjEzLjI3UTIzMS4wNSAyMDUuNTcgMjM4LjA1IDIwMS4yOVEyNDUuMDUgMTk3IDI1MC42NSAxOTdMMjUwLjY1IDE5N1EyNTIuOTMgMTk3IDI1NC4zMyAxOTcuNjFRMjU1LjczIDE5OC4yMiAyNjAuNjMgMjAxLjM4TDI2MC42MyAyMDEuMzhRMjY0LjMwIDIwMy42NSAyNjQuODMgMjAzLjgyTDI2NC44MyAyMDMuODJRMjY1LjAwIDIwNCAyNjUuMDAgMjA0LjE4TDI2NS4wMCAyMDQuMThRMjY1LjAwIDIwNC4xOCAyNjUuMDAgMjA0LjE4TDI2NS4wMCAyMDQuMThRMjY1LjM1IDIwNCAyNjUuNzAgMjAyLjk1TDI2NS43MCAyMDIuOTVMMjc3LjQzIDE2My41N1EyNzcuNzggMTYyLjUyIDI3Ny44NyAxNjEuOTFRMjc3Ljk1IDE2MS4zMCAyNzguMDQgMTYxLjA0UTI3OC4xMyAxNjAuNzcgMjc4LjEzIDE2MC40MkwyNzguMTMgMTYwLjQyTDI3OC4xMyAxNjAuMDdRMjc4LjEzIDE1OC4xNSAyNzcuMDggMTU3LjAxUTI3Ni4wMyAxNTUuODggMjczLjIzIDE1NC44MkwyNzMuMjMgMTU0LjgyUTI2OS4zOCAxNTMuNDIgMjY4LjY4IDE1My4xNlEyNjcuOTggMTUyLjkwIDI2Ny45OCAxNTIuMzhMMjY3Ljk4IDE1Mi4zOFEyNjcuOTggMTUxLjE1IDI2OS4zOCAxNTAuNDVRMjcwLjc4IDE0OS43NSAyNzMuOTMgMTQ5LjIyTDI3My45MyAxNDkuMjJRMjc2LjU1IDE0OC44OCAyNzkuMjcgMTQ4LjQ0UTI4MS45OCAxNDggMjg0LjI1IDE0Ny43NFEyODYuNTMgMTQ3LjQ3IDI4OC4xMCAxNDcuMzBRMjg5LjY4IDE0Ny4xMyAyOTAuMjAgMTQ3LjEzTDI5MC4yMCAxNDcuMTNRMjkyLjMwIDE0Ny4xMyAyOTIuMzAgMTQ5LjU3TDI5Mi4zMCAxNDkuNTdRMjkyLjMwIDE1MC40NSAyOTIuMTMgMTUxLjQxUTI5MS45NSAxNTIuMzggMjkxLjYwIDE1My42MEwyOTEuNjAgMTUzLjYwTDI2My4yNSAyNTEuNzhRMjYyLjkwIDI1My4xOCAyNjIuNjQgMjU0LjQ5UTI2Mi4zOCAyNTUuODAgMjYyLjM4IDI1Ny4yMEwyNjIuMzggMjU3LjIwUTI2Mi4zOCAyNjEuMDUgMjY0LjgzIDI2MS4wNUwyNjQuODMgMjYxLjA1UTI2Ny4xMCAyNjEuMDUgMjcwLjI1IDI1OS4zOVEyNzMuNDAgMjU3LjczIDI3Ni41NSAyNTQuOTNRMjc5LjcwIDI1Mi4xMyAyODEuOTggMjQ4Ljk3TDI4MS45OCAyNDguOTdRMjgyLjMzIDI0OC40NSAyODIuNjggMjQ4LjI4UTI4My4wMyAyNDguMTAgMjgzLjM4IDI0OC4xMEwyODMuMzggMjQ4LjEwUTI4NC4wOCAyNDguMTAgMjg0LjI1IDI0OC40NUwyODQuMjUgMjQ4LjQ1UTI4NC42MCAyNDguODAgMjg0LjQzIDI0OS41MEwyODQuNDMgMjQ5LjUwUTI4NC40MyAyNTEuNDMgMjgyLjUwIDI1NC40MFEyODAuNTggMjU3LjM4IDI3Ny40MyAyNjAuNjFRMjc0LjI4IDI2My44NSAyNzAuNjkgMjY2LjY1UTI2Ny4xMCAyNjkuNDUgMjYzLjc4IDI3MS4yMFEyNjAuNDUgMjcyLjk1IDI1OC4xOCAyNzIuOTVMMjU4LjE4IDI3Mi45NVEyNTYuMjUgMjcyLjk1IDI1NC41MCAyNzEuODFRMjUyLjc1IDI3MC42OCAyNTEuNjIgMjY4Ljg0UTI1MC40OCAyNjcgMjUwLjQ4IDI2NS4wN0wyNTAuNDggMjY1LjA3UTI1MC40OCAyNjQuMjAgMjUxLjE4IDI2MC41MkwyNTEuMTggMjYwLjUyUTI1MS41MyAyNTguNjAgMjUyLjIzIDI1NS43MVEyNTIuOTMgMjUyLjgyIDI1My41NCAyNTAuMTFRMjU0LjE1IDI0Ny40MCAyNTQuNTAgMjQ2LjE4TDI1NC41MCAyNDYuMThRMjU0LjUwIDI0NS42NSAyNTQuNTAgMjQ1LjY1UTI1NC41MCAyNDUuNjUgMjU0LjMzIDI0Ni4xOEwyNTQuMzMgMjQ2LjE4UTI1NC42OCAyNDUuMTMgMjU0LjMzIDI0NC40M0wyNTQuMzMgMjQ0LjQzUTI1NC4xNSAyNDQuMjUgMjUzLjgwIDI0NC4yNUwyNTMuODAgMjQ0LjI1UTI1My42MyAyNDQuMjUgMjUzLjI4IDI0NC43OEwyNTMuMjggMjQ0Ljc4UTI0MS4yMCAyNjAgMjMyLjEwIDI2Ni40OFEyMjMuMDAgMjcyLjk1IDIxMy41NSAyNzIuOTVaTTIyMC4wMyAyNjQuNzNMMjIwLjAzIDI2NC43M1EyMjQuNzUgMjY0LjczIDIzMC4zNSAyNjEuMzFRMjM1Ljk1IDI1Ny45MCAyNDEuNDcgMjUyLjIxUTI0Ni45OCAyNDYuNTMgMjUxLjYyIDIzOS43MFEyNTYuMjUgMjMyLjg4IDI1OS4wNSAyMjYuMDVRMjYxLjg1IDIxOS4yMiAyNjEuODUgMjEzLjQ1TDI2MS44NSAyMTMuNDVRMjYxLjg1IDIwOC4zOCAyNTkuNTggMjA1LjQ5UTI1Ny4zMCAyMDIuNjAgMjUzLjEwIDIwMi42MEwyNTMuMTAgMjAyLjYwUTI0OS4wOCAyMDIuNjAgMjQ0LjAwIDIwNi40NVEyMzguOTMgMjEwLjMwIDIzMy42OCAyMTYuNjBRMjI4LjQzIDIyMi45MCAyMjMuOTcgMjMwLjM0UTIxOS41MCAyMzcuNzggMjE2Ljc5IDI0NS4xM1EyMTQuMDggMjUyLjQ3IDIxNC4wOCAyNTguMDdMMjE0LjA4IDI1OC4wN1EyMTQuMDggMjYxLjkzIDIxNS4zOSAyNjMuMzJRMjE2LjcwIDI2NC43MyAyMjAuMDMgMjY0LjczWk0yNTQuMzMgMjQ2LjE4TDI1NC4zMyAyNDYuMThRMjU0LjMzIDI0Ni4zNSAyNTQuMzMgMjQ2LjUzTDI1NC4zMyAyNDYuNTNRMjU0LjMzIDI0Ni4zNSAyNTQuMzMgMjQ2LjE4Wk0zMDMuMTUgMjcyLjk1TDMwMy4xNSAyNzIuOTVRMzAwLjE4IDI3Mi45NSAyOTguMjUgMjcxLjAyUTI5Ni4zMyAyNjkuMTAgMjk2LjMzIDI2N0wyOTYuMzMgMjY3UTI5Ni4zMyAyNjYuMzAgMjk2LjQyIDI2NS42MFEyOTYuNTAgMjY0LjkwIDI5Ni44NSAyNjQuMjBMMjk2Ljg1IDI2NC4yMFEzMDQuMDMgMjQ5LjY4IDMwOC45MyAyMzYuODFRMzEzLjgzIDIyMy45NSAzMTcuNjggMjE0LjMyTDMxNy42OCAyMTQuMzJRMzE4LjIwIDIxMi45MyAzMTcuNjggMjEyLjU3TDMxNy42OCAyMTIuNTdRMzE3LjMzIDIxMi4yMiAzMTYuODAgMjEyLjIyTDMxNi44MCAyMTIuMjJRMzE1LjkzIDIxMi4yMiAzMTMuMzkgMjEzLjE5UTMxMC44NSAyMTQuMTUgMzA4LjA1IDIxNS43MlEzMDUuMjUgMjE3LjMwIDMwMy4xNSAyMTguODhMMzAzLjE1IDIxOC44OFEzMDIuMjggMjE5LjU3IDMwMS40MCAyMTkuMjJRMzAwLjUzIDIxOC44OCAzMDAuNTMgMjE4UTMwMC41MyAyMTcuMTMgMzAxLjg0IDIxNS40NlEzMDMuMTUgMjEzLjgwIDMwNS41MiAyMTEuNzBRMzA3Ljg4IDIwOS42MCAzMTEuMjAgMjA3LjI0UTMxNC41MyAyMDQuODggMzE4LjQ3IDIwMi41MVEzMjIuNDAgMjAwLjE1IDMyNi43OCAxOTguMjJMMzI2Ljc4IDE5OC4yMlEzMjguMzUgMTk3LjUyIDMyOS45MyAxOTguNTdRMzMxLjUwIDE5OS42MyAzMzIuNDcgMjAxLjIwUTMzMy40MyAyMDIuNzcgMzMzLjA4IDIwMy42NUwzMzMuMDggMjAzLjY1TDMxMS43MyAyNTQuMjJRMzExLjAzIDI1NS42MyAzMTAuNzcgMjU2Ljk0UTMxMC41MCAyNTguMjUgMzEwLjUwIDI1OS4zMEwzMTAuNTAgMjU5LjMwUTMxMC41MCAyNjAuNTIgMzExLjQ3IDI2MC45NlEzMTIuNDMgMjYxLjQwIDMxMy4zMCAyNjEuNDBMMzEzLjMwIDI2MS40MFEzMTUuNzUgMjYxLjQwIDMxOC45MCAyNTkuMDRRMzIyLjA1IDI1Ni42OCAzMjUuNjQgMjUzLjI2UTMyOS4yMyAyNDkuODUgMzMyLjU1IDI0Ni41M0wzMzIuNTUgMjQ2LjUzUTMzMi45MCAyNDYuMTggMzMzLjI1IDI0Ni4xOFEzMzMuNjAgMjQ2LjE4IDMzMy45NSAyNDYuNDRRMzM0LjMwIDI0Ni43MCAzMzQuMzAgMjQ3LjA1TDMzNC4zMCAyNDcuMDVRMzM0LjMwIDI0OS44NSAzMzAuOTggMjU0LjE0UTMyNy42NSAyNTguNDMgMzIyLjY3IDI2Mi43MVEzMTcuNjggMjY3IDMxMi40MyAyNjkuOThRMzA3LjE4IDI3Mi45NSAzMDMuMTUgMjcyLjk1Wk0zMzguNTAgMTgwLjcyTDMzOC41MCAxODAuNzJRMzM1Ljg4IDE4MC43MiAzMzQuMTMgMTc4LjYzUTMzMi4zOCAxNzYuNTIgMzMyLjM4IDE3My45MEwzMzIuMzggMTczLjkwUTMzMi4zOCAxNjkuNzAgMzM1LjE4IDE2Ni40NlEzMzcuOTggMTYzLjIyIDM0Mi4xOCAxNjMuMjJMMzQyLjE4IDE2My4yMlEzNDQuOTggMTYzLjIyIDM0Ni41NSAxNjUuNTlRMzQ4LjEzIDE2Ny45NSAzNDguMTMgMTcwLjc1TDM0OC4xMyAxNzAuNzVRMzQ4LjEzIDE3NC42MCAzNDUuMzMgMTc3LjY2UTM0Mi41MyAxODAuNzIgMzM4LjUwIDE4MC43MlpNMzU4LjQ1IDI3Mi45NUwzNTguNDUgMjcyLjk1UTM1NC4yNSAyNzIuOTUgMzUwLjU4IDI3MC4xNVEzNDYuOTAgMjY3LjM1IDM0NC43MiAyNjIuODBRMzQyLjUzIDI1OC4yNSAzNDIuNTMgMjUzLjE4TDM0Mi41MyAyNTMuMThRMzQyLjUzIDI0NC45NSAzNDUuNzcgMjM1LjQxUTM0OS4wMCAyMjUuODggMzU0Ljc4IDIxNy4zOVEzNjAuNTUgMjA4LjkwIDM2OC4xNyAyMDMuNDdRMzc1Ljc4IDE5OC4wNSAzODQuNTMgMTk4LjA1TDM4NC41MyAxOTguMDVRMzkzLjI4IDE5OC4wNSAzOTguMDkgMjA0UTQwMi45MCAyMDkuOTUgNDAyLjkwIDIxOC43MEw0MDIuOTAgMjE4LjcwUTQwMi45MCAyMjYuNTcgMzk5Ljc1IDIzNS45NFEzOTYuNjAgMjQ1LjMwIDM5MC43NCAyNTMuNzBRMzg0Ljg4IDI2Mi4xMCAzNzYuNzQgMjY3LjUyUTM2OC42MCAyNzIuOTUgMzU4LjQ1IDI3Mi45NVpNMzYxLjI1IDI2Ny43MEwzNjEuMjUgMjY3LjcwUTM2NS40NSAyNjcuNzAgMzY5Ljc0IDI2NC4wMlEzNzQuMDMgMjYwLjM1IDM3Ny45NyAyNTQuNDBRMzgxLjkwIDI0OC40NSAzODQuOTcgMjQxLjI4UTM4OC4wMyAyMzQuMTAgMzg5Ljg3IDIyNi45M1EzOTEuNzAgMjE5Ljc1IDM5MS43MCAyMTMuODBMMzkxLjcwIDIxMy44MFEzOTEuNzAgMjA5LjI1IDM5MC4yMiAyMDYuMjdRMzg4LjczIDIwMy4zMCAzODQuMTggMjAzLjMwTDM4NC4xOCAyMDMuMzBRMzgwLjE1IDIwMy4zMCAzNzUuODcgMjA2LjYzUTM3MS41OCAyMDkuOTUgMzY3LjY0IDIxNS41NVEzNjMuNzAgMjIxLjE1IDM2MC41NSAyMjguMDZRMzU3LjQwIDIzNC45NyAzNTUuNTcgMjQyLjQxUTM1My43MyAyNDkuODUgMzUzLjczIDI1Ni44NUwzNTMuNzMgMjU2Ljg1UTM1My43MyAyNjIuNjMgMzU1Ljc0IDI2NS4xNlEzNTcuNzUgMjY3LjcwIDM2MS4yNSAyNjcuNzBaIi8+PHJlY3QgeD0iNDM3LjkiIHk9IjIzNC40IiB3aWR0aD0iNzQ4LjciIGhlaWdodD0iMi4yMCIgZmlsbD0iIzRBNUE0OCIvPjwvc3ZnPg==">`;
+/* ---------- edição ---------- */
+// "studio" deixa as bibliotecas do Pro trancadas; a versão do Pro troca pra "pro".
+const EDICAO="studio";
+/* ---------- conteúdo ---------- */
+// Estágios: "Os Estágios da Mudança de Comportamento" (Canva, Smart Nutri) + Stages of change card (Step 2).
+const ESTAGIOS=[
+ {k:"pre",nome:"Precontemplation",foco:"Clarifying goals and problems",
+  sobre:"Your client doesn't see a problem yet, or sees it but doesn't think they need to change.",
+  como:["Don't judge. Trust is what helps them move","Help them name their barriers","Raise awareness with questions","Offer hope, not just reasons","Don't push for goals"],
+  pergunte:["What do you get from keeping this habit?","Is there a part of you that thinks it's worth changing?","Where do you see yourself in a year if nothing changes?"]},
+ {k:"con",nome:"Contemplation",foco:"Overcoming ambivalence and resistance",
+  sobre:"They know they need to change and think about it, but they're torn and not ready to act yet.",
+  como:["Show empathy for mixed feelings","Explore changes that worked in the past","Help them see the cost of not changing","Help them picture themselves changing"],
+  pergunte:["What's stopping you today?","If you could start with something small, what would it be?","What would be a light, doable first step?"]},
+ {k:"prep",nome:"Preparation",foco:"Getting ready to take action",
+  sobre:"They want to change and are ready to start. They still see the downsides, but they see more benefits.",
+  como:["Build the goals together","Suggest practical actions","Build confidence and offer support"],
+  pergunte:["What have you tried that worked?","How can we make this fit your life?","What would make this change feel lighter?"]},
+ {k:"acao",nome:"Action",foco:"",
+  sobre:"They're changing for real and reaching their goals, even if not perfectly.",
+  como:["Praise the effort","Track progress with empathy","Adjust the plan to real life","Plan ahead for tricky situations"],
+  pergunte:["What helped you do that?","Was anything hard? How can we work around it?","Do you want to keep it as is, or go a little further?"]},
+ {k:"man",nome:"Maintenance and behavior",foco:"",
+  sobre:"The change has become a habit, but it still needs attention. Slips can happen here too.",
+  como:["Recognize how far they've come","Work on preventing slips","Help them become their own support"],
+  pergunte:["What keeps you going on hard days?","How do you react when you slip?"]},
+ {k:"rec",nome:"Relapse plan",foco:"",
+  sobre:"Not an official stage, but a natural part of change. It can happen at any point. Your role isn't to prevent it, but to welcome your client back and guide them into the process with awareness.",
+  como:["Welcome them back, with no guilt","Look at what led to the slip","Plan for the next tricky situation","Restart with one small goal"],
+  pergunte:["How do you react when you slip?"]}
+];
+// Hábitos: materiais de comportamento do Canva (Módulo 4 · Comportamento).
+const HABITOS=[
+ ["Eat 1 meal a day without distractions (no phone, no TV)","Eating without distraction"],
+ ["Set the table for at least 1 meal a day","Set table technique"],
+ ["Try 1 new food this week",""],
+ ["Check your hunger from 0 to 10 before eating","Hunger and fullness scale"],
+ ["Stop eating when you feel comfortably full","Hunger and fullness scale"],
+ ["Pause before acting on a craving","Practicing non-impulsivity"],
+ ["Ask yourself: is this physical or emotional hunger?","Types of hunger"],
+ ["Savor 1 treat slowly, with no guilt","How to savor a chocolate"],
+ ["Eat slowly and put your fork down between bites","Mindful eating"]
+];
+const MATERIAIS=[
+ ["Building your plate","studio","Explainer sheet"],["Combining foods","studio","Explainer sheet"],["Portion sizes","studio","Explainer sheet"],
+ ["Macronutrients","studio","Explainer sheet"],["Food choices","studio","Explainer sheet"],["Grocery list","studio","Explainer sheet"],
+ ["Organizing your fridge","studio","Explainer sheet"],["Goal analysis","studio",""],["How to plan your week","studio",""],
+ ["Condition handouts library (29)","pro","Pro"],["Client education library (51)","pro","Pro"]
+];
+const RESULTADO=/\b(lose|losing|gain|weigh|weight|lbs?|pounds?|kg|kilos?|inches|size)\b/i;
+
+/* ---------- estado (só no navegador) ---------- */
+const VAZIO={nivel:EDICAO,passo:0,pulados:[],cliente:"",data:new Date().toISOString().slice(0,10),nutri:"",estagio:"",
+ objetivo:"",metas:[{o:"",q:"",w:"",c:7}],
+ refeicoes:[{n:"Breakfast",h:"7:30",o:""},{n:"Lunch",h:"12:30",o:""},{n:"Snack",h:"4:00",o:""},{n:"Dinner",h:"7:30",o:""}],
+ habitos:[],habProprios:[],materiais:[],matProprios:[],nota:""};
+const DEMO={...structuredClone(VAZIO),cliente:"Jessica",data:"2026-12-05",nutri:"Anna Silva, RD",estagio:"prep",objetivo:"Lose weight",
+ metas:[{o:"add 1 protein source to my breakfast",q:"5 days a week",w:"our next session",c:8},{o:"bring lunch from home",q:"3 days a week",w:"our next session",c:6}],
+ refeicoes:[{n:"Breakfast",h:"7:30",o:"eggs and toast, Greek yogurt with berries, oatmeal with peanut butter"},{n:"Lunch",h:"12:30",o:"chicken bowl with rice and veggies, turkey wrap with salad"},{n:"Snack",h:"4:00",o:"apple and cheese, hummus and carrots"},{n:"Dinner",h:"7:30",o:"salmon, potatoes and greens, bean chili"}],
+ habitos:[HABITOS[0][0],HABITOS[2][0]],materiais:["Building your plate","Macronutrients"],matProprios:["My smoothie recipes"],nota:"I put this together with you in mind. Small steps, every day."};
+let S;try{S=JSON.parse(localStorage.getItem("ns-action-plan-v1"))||structuredClone(VAZIO)}catch(e){S=structuredClone(VAZIO)}
+if(location.hash.startsWith("#demo")){S=structuredClone(DEMO);S.passo=+(location.hash.slice(5)||0)}
+S.nivel=EDICAO;
+if(EDICAO!=="pro"){const pro=new Set(MATERIAIS.filter(x=>x[1]==="pro").map(x=>x[0]));S.materiais=S.materiais.filter(x=>!pro.has(x))}
+const salvar=()=>{try{localStorage.setItem("ns-action-plan-v1",JSON.stringify(S))}catch(e){}};
+const esc=t=>String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const est=()=>ESTAGIOS.find(e=>e.k===S.estagio);
+const PASSOS=["Client","Goals","Their day","Habits","Materials","Download"];
+const pulou=i=>S.pulados.includes(i);
+
+/* ---------- telas ---------- */
+function tela(){
+ const b=document.getElementById("corpo");
+ if(S.passo===0){
+  const e=est();
+  let h=`<span class="rot">Who and where they are</span><h2>Start with the <em>person</em></h2>
+  <p class="lid">Mark the stage you noticed during the session. You'll see how to approach it.</p>
+  <label>Client name</label><input data-k="cliente" value="${esc(S.cliente)}" placeholder="e.g. Jessica">
+  <label>Session date</label><input type="date" data-k="data" value="${esc(S.data)}">
+  <label>Your name (shows on the plan)</label><input data-k="nutri" value="${esc(S.nutri)}" placeholder="e.g. Anna Silva, RD">
+  <label>Stage of change</label><div class="estagios">${ESTAGIOS.map((x,i)=>`<button class="est ${S.estagio===x.k?"on":""}" data-est="${x.k}"><span class="n">${i+1}</span><span class="nm">${x.nome}</span>${x.foco&&x.foco!==x.nome?`<i>${x.foco}</i>`:""}</button>`).join("")}</div>`;
+  if(e){
+   h+=`<div class="guia"><h3>${e.foco&&e.foco!==e.nome?`${e.nome}: <em>${e.foco.toLowerCase()}</em>`:`<em>${e.nome}</em>`}</h3>
+   <p class="sobre">${e.sobre}</p>
+   <span class="rot">How to approach</span><ul>${e.como.map(r=>`<li>${r}</li>`).join("")}</ul>
+   <span class="rot">Ask</span><ul class="q">${e.pergunte.map(r=>`<li>“${r}”</li>`).join("")}</ul></div>`;
+   if(e.alerta)h+=`<div class="alerta">${e.alerta}</div>`;
+  }
+  h+=`<p class="dica" style="margin-top:12px">Change isn't a straight line: clients can skip stages or go back a few. That's part of the process.</p>`;
+  b.innerHTML=h;
+ }
+ if(S.passo===1){
+    b.innerHTML=`<span class="rot">Goals</span><h2>The path, not <em>the result</em></h2>
+  <label>Main goal (the result your client wants)</label><input data-k="objetivo" value="${esc(S.objetivo)}" placeholder="e.g. Lose weight, more energy, better digestion">
+  <div class="regra"><b>A SMART goal is what leads to the result.</b> Write what your client will <i>do</i>, not what they want to get.
+   <div class="ex"><span class="nao">✕ Lose 4 lb in 1 month</span><small>That's a result</small></div>
+   <div class="ex"><span class="sim">✓ Add 1 protein source to my breakfast</span><small>That's what gets them there</small></div>
+   <p>Start with a habit to add. A goal doesn't start with “no”.</p></div>
+  ${S.metas.map((m,i)=>`<div class="meta"><div class="top"><b>SMART goal ${i+1}</b>${S.metas.length>1?`<button class="x" data-rm-meta="${i}">×</button>`:""}</div>
+   <label>What will they do?</label><input data-meta="${i}" data-f="o" value="${esc(m.o)}" placeholder="e.g. add 1 protein source to my breakfast">
+   <p class="dica aviso" data-aviso="${i}" style="${RESULTADO.test(m.o)?"":"display:none"}">This sounds like a result. What will they do to get there?</p>
+   <div class="g"><div><label>How often?</label><input data-meta="${i}" data-f="q" value="${esc(m.q)}" placeholder="e.g. 5 days a week"></div>
+   <div><label>Until when?</label><input data-meta="${i}" data-f="w" value="${esc(m.w)}" placeholder="e.g. our next session"></div></div>
+   <label>From 0 to 10, how ready do they feel?</label><div class="conf"><input type="range" min="0" max="10" data-meta="${i}" data-f="c" value="${m.c}"><output>${m.c}</output></div>
+   <p class="dica" style="color:${m.c<7?"var(--terracota-700)":"var(--verde-800)"}">${prontidao(m.c)}</p>
+   <div class="frase">${frase(m)||"The goal sentence appears here."}</div></div>`).join("")}
+  <button class="mais" id="addMeta">+ Add a goal</button>`;
+ }
+ if(S.passo===2){
+  b.innerHTML=`<span class="rot">Their day</span><h2>It fits their <em>real</em> routine</h2>
+  <p class="lid">Approximate times and 2 or 3 options per meal. Options, not rules. Separate options with a comma.</p>
+  <div class="cab"><span>Meal</span><span>Time</span><span>Options</span><span></span></div>
+  ${S.refeicoes.map((r,i)=>`<div class="ref"><input data-ref="${i}" data-f="n" value="${esc(r.n)}"><input data-ref="${i}" data-f="h" value="${esc(r.h)}"><textarea data-ref="${i}" data-f="o" placeholder="e.g. eggs and toast, Greek yogurt with fruit">${esc(r.o)}</textarea><button class="x" data-rm-ref="${i}">×</button></div>`).join("")}
+  <button class="mais" id="addRef">+ Add a meal</button>`;
+ }
+ if(S.passo===3){
+  b.innerHTML=`<span class="rot">Eating behavior</span><h2>Habits to <em>practice</em></h2>
+  <p class="lid">Pick one or more behavior habits, or add your own.</p>
+  <div class="chk um">${HABITOS.map(([hb,fonte])=>`<label><input type="checkbox" data-hab="${esc(hb)}" ${S.habitos.includes(hb)?"checked":""}><span>${hb}${fonte?`<br><small>${fonte}</small>`:""}</span></label>`).join("")}</div>
+  <label>Add your own</label><div class="add"><input id="novoHab" placeholder="e.g. Drink water before each meal"><button class="bt" id="addHab">Add</button></div>
+  ${S.habProprios.length?`<div class="meus">${S.habProprios.map((m,i)=>`<span>${esc(m)}<button data-rm-hab="${i}">×</button></span>`).join("")}</div>`:""}`;
+ }
+ if(S.passo===4){
+  b.innerHTML=`<span class="rot">Support materials</span><h2>Going with <em>the plan</em></h2>
+  <p class="lid">The materials you're sending with the plan. Add your own if they're not on the list.</p>
+  <div class="chk">${MATERIAIS.map(([n,niv,t])=>{const lock=niv==="pro"&&S.nivel!=="pro";return `<label class="${lock?"lock":""}"><input type="checkbox" data-mat="${esc(n)}" ${S.materiais.includes(n)?"checked":""} ${lock?"disabled":""}><span>${n}${lock||t?`<br><small>${lock?"🔒 In Nutrition Studio Pro":t}</small>`:""}</span></label>`}).join("")}</div>
+  <label>Add your own</label><div class="add"><input id="novoMat" placeholder="e.g. My smoothie recipes"><button class="bt" id="addMat">Add</button></div>
+  ${S.matProprios.length?`<div class="meus">${S.matProprios.map((m,i)=>`<span>${esc(m)}<button data-rm-mat="${i}">×</button></span>`).join("")}</div>`:""}
+  <label>A note from you (optional)</label><textarea data-k="nota" placeholder="e.g. I put this together with you in mind. Small steps, every day.">${esc(S.nota)}</textarea>`;
+ }
+ if(S.passo===5){
+  const falta=[];if(!S.cliente)falta.push("client name");if(!S.objetivo)falta.push("main goal");
+  b.innerHTML=`<span class="rot">Done</span><h2>Show it first, <em>then send</em></h2>
+  <p class="lid">Share your screen and walk your client through the plan. Then download the PDF and send it with your message.</p>
+  ${falta.length?`<div class="alerta">Still missing: ${falta.join(", ")}.</div>`:""}
+  <div class="guia"><h3>Before you send it</h3><ul><li>Walk through each part of the plan</li><li>Ask what feels clearest</li><li>Ask: “From 0 to 10, how ready do you feel?”</li><li>Send it with your plan message</li></ul></div>
+  <div style="display:flex;gap:10px;margin-top:18px"><button class="bt p" id="pdf">Download PDF</button><button class="bt" id="limpar">Start a new plan</button></div>
+  <p class="dica" id="pdfmsg" style="margin-top:12px">Nothing is saved on a server. The draft stays only in this browser until you start a new plan, so download the PDF before you close it.</p>`;
+ }
+ passos();folha();
+}
+function prontidao(c){return c<=4?"0 to 4: this goal is too big. Make it smaller.":c<=6?"5 to 6: it needs an adjustment.":c<=8?"7 to 8: ideal.":"9 to 10: excellent."}
+function frase(m){if(!m.o)return"";return `I will ${m.o}${m.q?", "+m.q:""}${m.w?", until "+m.w:""}.`}
+const habitosLista=()=>[...S.habitos,...S.habProprios];
+function passos(){
+ const ok=[!!(S.cliente&&S.estagio),!!(S.objetivo&&S.metas.some(m=>m.o)),S.refeicoes.some(r=>r.o),habitosLista().length>0,S.materiais.length+S.matProprios.length>0,false];
+ document.getElementById("passos").innerHTML=PASSOS.map((p,i)=>`<button data-p="${i}" class="${i===S.passo?"on":""} ${ok[i]?"ok":""} ${pulou(i)&&!ok[i]?"pul":""}"><b>${ok[i]?"✓":pulou(i)?"–":i+1}</b>${p}</button>`).join("");
+ document.getElementById("voltar").disabled=S.passo===0;
+ const ult=S.passo===5;
+ document.getElementById("seguir").style.visibility=ult?"hidden":"visible";
+ document.getElementById("pular").style.visibility=ult?"hidden":"visible";
+}
+function folha(){
+ const d=S.data?new Date(S.data+"T12:00").toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"}):"";
+ const metas=pulou(1)?[]:S.metas.filter(m=>m.o);
+ const refs=pulou(2)?[]:S.refeicoes.filter(r=>r.n&&r.o);
+ const habs=pulou(3)?[]:habitosLista();
+ const mats=pulou(4)?[]:[...S.materiais,...S.matProprios];
+ document.getElementById("folha").innerHTML=`
+ <div class="f-abre"><div class="arco"></div>
+  <h2>${S.cliente?esc(S.cliente)+"'s action plan":"Your action plan"}</h2>
+  <div class="meta-l"><span>${esc(d)}</span>${S.nutri?`<span>Prepared by ${esc(S.nutri)}</span>`:""}</div></div>
+ ${S.objetivo&&!pulou(1)?`<div class="f-sec"><span class="rot">Your main goal</span><p class="f-goal">${esc(S.objetivo)}</p></div>`:""}
+ ${metas.length?`<div class="f-sec"><span class="rot">Your SMART goals until next time</span><div class="f-metas">${metas.map((m,i)=>`<div><b>${i+1}</b><span>${esc(frase(m))}</span></div>`).join("")}</div></div>`:""}
+ ${refs.length?`<div class="f-sec"><span class="rot">Your day</span><h3>Options, <em>not rules</em></h3><table class="f-dia">${refs.map(r=>`<tr><td>${esc(r.n)}</td><td>${esc(r.h)}</td><td><div class="op">${r.o.split(",").map(o=>o.trim()).filter(Boolean).map(o=>`<span>${esc(o)}</span>`).join("")}</div></td></tr>`).join("")}</table></div>`:""}
+ ${habs.length?`<div class="f-sec"><span class="rot">${habs.length>1?"Habits":"Your habit"} to practice</span><div class="f-habs">${habs.map(h=>`<div class="f-hab">${esc(h)}</div>`).join("")}</div></div>`:""}
+ ${mats.length?`<div class="f-sec"><span class="rot">Going with this plan</span><div class="f-mat">${mats.map(m=>`<span>${esc(m)}</span>`).join("")}</div></div>`:""}
+ ${S.nota&&!pulou(4)?`<p class="f-nota">${esc(S.nota)}</p>`:""}
+ <div class="f-pe"><span class="logo">${LOGO}</span><span>${S.nutri?esc(S.nutri)+" · ":""}Action plan</span></div>`;
+ ajustaEscala();
+}
+function ajustaEscala(){const f=document.getElementById("folha"),w=f.parentElement.clientWidth-56;const s=Math.min(1,w/816);f.style.transform=`scale(${s})`;f.style.marginBottom=`${-(1-s)*f.offsetHeight}px`}
+
+async function baixar(){
+ const nome=(S.cliente?S.cliente+" - ":"")+"action plan.pdf";
+ if(!window.html2canvas||!window.jspdf){window.print();return}
+ const msg=document.getElementById("pdfmsg");msg.textContent="Preparing your PDF…";
+ // A folha é montada num iframe próprio, com 816px de largura: o PDF não depende do tamanho da janela nem da rolagem.
+ const ifr=document.createElement("iframe");
+ ifr.style.cssText="position:fixed;left:-10000px;top:0;width:816px;height:1056px;border:0;visibility:hidden";
+ document.body.appendChild(ifr);
+ try{
+  const d=ifr.contentDocument;
+  const links=[...document.querySelectorAll('link[rel="stylesheet"]')].map(l=>`<link rel="stylesheet" href="${l.href}">`).join("");
+  const css=[...document.querySelectorAll("style")].map(x=>x.outerHTML).join("");
+  d.open();
+  d.write(`<!doctype html><html><head><meta charset="utf-8">${links}${css}<style>html,body{margin:0;padding:0;background:var(--fundo);width:816px}.folha{position:relative;box-shadow:none!important;transform:none!important;margin:0!important;width:816px!important;min-height:0!important}</style></head><body><div class="folha pdf">${document.getElementById("folha").innerHTML}</div></body></html>`);
+  d.close();
+  await Promise.all([...d.querySelectorAll("link")].map(l=>l.sheet?1:new Promise(r=>{l.onload=l.onerror=r;setTimeout(r,4000)})));
+  await d.fonts.ready;await new Promise(r=>setTimeout(r,250));
+  const el=d.querySelector(".folha"),pe=el.querySelector(".f-pe"),PG=1056,ESC=2;
+  // O rodapé vai no pé de toda página: é capturado à parte.
+  const peCanvas=await html2canvas(pe,{scale:ESC,backgroundColor:null});
+  const peH=pe.offsetHeight,peX=pe.offsetLeft;pe.style.display="none";
+  const H=Math.ceil(el.scrollHeight),UTIL=PG-peH-40;
+  ifr.style.height=H+"px";
+  const fundo=getComputedStyle(el).backgroundColor;
+  const canvas=await html2canvas(el,{scale:ESC,backgroundColor:fundo,width:816,height:H,windowWidth:816,windowHeight:H,scrollX:0,scrollY:0,x:0,y:0});
+  // Quebra de página só entre blocos, nunca no meio de um.
+  const cortes=[...el.querySelectorAll(".f-sec,.f-nota")].map(x=>x.offsetTop-8);
+  const pdf=new jspdf.jsPDF({unit:"pt",format:"letter",orientation:"portrait"});
+  let ini=0,pag=0;
+  while(ini<H-4){
+   const topo=pag?36:0;let fim=Math.min(ini+UTIL-topo,H);
+   if(fim<H){const bons=cortes.filter(c=>c>ini+200&&c<=fim);if(bons.length)fim=Math.max(...bons)}
+   const pc=document.createElement("canvas");pc.width=816*ESC;pc.height=PG*ESC;
+   const ctx=pc.getContext("2d");ctx.fillStyle=fundo;ctx.fillRect(0,0,pc.width,pc.height);
+   ctx.drawImage(canvas,0,ini*ESC,816*ESC,(fim-ini)*ESC,0,topo*ESC,816*ESC,(fim-ini)*ESC);
+   ctx.drawImage(peCanvas,peX*ESC,(PG-peH-28)*ESC);
+   if(pag)pdf.addPage();
+   pdf.addImage(pc.toDataURL("image/jpeg",.95),"JPEG",0,0,612,792);
+   ini=fim;pag++;
+  }
+  pdf.save(nome);
+  msg.textContent="Downloaded: "+nome;
+ }catch(err){console.error(err);msg.textContent="Couldn't create the PDF here. Opening the print window instead: choose “Save as PDF”.";window.print()}
+ ifr.remove();
+}
+
+/* ---------- eventos ---------- */
+document.addEventListener("input",ev=>{
+ const t=ev.target;
+ if(t.dataset.k){S[t.dataset.k]=t.value}
+ else if(t.dataset.meta!==undefined){const i=t.dataset.meta,m=S.metas[i];m[t.dataset.f]=t.dataset.f==="c"?+t.value:t.value;
+   if(t.dataset.f==="c"){salvar();tela();return}
+   const box=t.closest(".meta");box.querySelector(".frase").textContent=frase(m)||"The goal sentence appears here.";
+   if(t.dataset.f==="o")box.querySelector("[data-aviso]").style.display=RESULTADO.test(m.o)?"":"none"}
+ else if(t.dataset.ref!==undefined){S.refeicoes[t.dataset.ref][t.dataset.f]=t.value}
+ else return;
+ S.pulados=S.pulados.filter(x=>x!==S.passo);
+ salvar();folha();passos();
+});
+document.addEventListener("change",ev=>{
+ const t=ev.target;
+ if(t.dataset.mat!==undefined){t.checked?S.materiais.push(t.dataset.mat):S.materiais.splice(S.materiais.indexOf(t.dataset.mat),1)}
+ else if(t.dataset.hab!==undefined){t.checked?S.habitos.push(t.dataset.hab):S.habitos.splice(S.habitos.indexOf(t.dataset.hab),1)}
+ else return;
+ S.pulados=S.pulados.filter(x=>x!==S.passo);
+ salvar();tela();
+});
+document.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&(ev.target.id==="novoMat"||ev.target.id==="novoHab")){ev.preventDefault();document.getElementById(ev.target.id==="novoMat"?"addMat":"addHab").click()}});
+document.addEventListener("click",ev=>{
+ const t=ev.target.closest("button");if(!t)return;
+ if(t.dataset.est){S.estagio=t.dataset.est;}
+ else if(t.dataset.p!==undefined)S.passo=+t.dataset.p;
+ else if(t.dataset.rmMeta!==undefined)S.metas.splice(+t.dataset.rmMeta,1);
+ else if(t.dataset.rmRef!==undefined)S.refeicoes.splice(+t.dataset.rmRef,1);
+ else if(t.dataset.rmMat!==undefined)S.matProprios.splice(+t.dataset.rmMat,1);
+ else if(t.dataset.rmHab!==undefined)S.habProprios.splice(+t.dataset.rmHab,1);
+ else if(t.id==="addHab"){const v=document.getElementById("novoHab").value.trim();if(!v)return;S.habProprios.push(v)}
+ else if(t.id==="addMat"){const v=document.getElementById("novoMat").value.trim();if(!v)return;S.matProprios.push(v)}
+ else if(t.id==="addMeta")S.metas.push({o:"",q:"",w:"",c:7});
+ else if(t.id==="addRef")S.refeicoes.push({n:"",h:"",o:""});
+ else if(t.id==="seguir")S.passo=Math.min(5,S.passo+1);
+ else if(t.id==="pular"){if(!S.pulados.includes(S.passo))S.pulados.push(S.passo);S.passo=Math.min(5,S.passo+1)}
+ else if(t.id==="voltar")S.passo=Math.max(0,S.passo-1);
+ else if(t.id==="pdf"){baixar();return}
+ else if(t.id==="limpar"){if(!confirm("Start a new plan? This draft will be cleared."))return;S=structuredClone(VAZIO);S.data=new Date().toISOString().slice(0,10)}
+ else return;
+ salvar();tela();
+});
+window.addEventListener("resize",ajustaEscala);
+tela();
+</script>
+</body>
+</html>
